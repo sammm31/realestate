@@ -24,17 +24,17 @@ function App() {
             <Routes>
                 <Route path="/" element={<Login />} />
                 <Route path="/manager" element={<Manager />} />
-                <Route path="/agent" element={<Agent />} />
+                
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/register" element={<Register />} />
 
-                <Route path="/home" element={<Home />}>
+                <Route path="/user/home" element={<Home />}>
                     <Route path="profile" element={<Profile />} />
-                    <Route path="enquery" element={<Enquery />} />
+                    <Route path="enquery"element={<Enquery />} />
                     <Route path="propertydetails" element={<PropertyDetails />} />
                     <Route path="propertylist" element={<PropertyList />} />
                 </Route>
-                <Route path ="/agentlayout" element={<Agent/>}>
+                <Route path ="/agent/agentlayout" element={<Agent/>}>
                  <Route path="adashboard" element={<ADashboard/>}/>
                  <Route path="lead" element={<Lead/>}/>
                  <Route path="leaddetails" element={<LeadDetails/>}/>
