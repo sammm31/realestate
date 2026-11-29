@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
+import API from "../components/app";
 
 function Dashboard() {
     const location = useLocation();
@@ -8,10 +9,18 @@ function Dashboard() {
         setUserdata(location.state);
         console.log(userdata)
     }    
+    const checkendpoint =async()=>{
+        const response = await API.get("api/get");
+        console.log(response.data)
+    }
 
     return ( 
         <>
-            <button onClick={displaydata}>button</button>
+           {/*} <button onClick={displaydata}>button</button> */}
+            <div>
+            <>{userdata.username} {userdata.password}</>
+            <button onClick={checkendpoint}> Button</button>
+            </div>
         </>
      );
 }
