@@ -54,7 +54,7 @@ const loginUser = async(req,res) => {
     if(!user){
         return res.status(400).json({
             success: false,
-            message: "no user id found"
+            message: "no user id is found"
         })
     }
     if(user.password !== password){
