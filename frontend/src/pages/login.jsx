@@ -1,14 +1,15 @@
 
 import { useState } from "react";
 import { useNavigate,useLocation } from "react-router-dom";
+import API from "../components/api";
 
 function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
-    const location= useLocation();
-    const registerdata= location.state;
-    const formsubmit = (e) => {
+   {/*} const location= useLocation();
+    const registerdata= location.state;*/}
+    const formsubmit = async (e) => {
         e.preventDefault();
          const logindata = {
             email: email,
@@ -16,8 +17,8 @@ function Login() {
         };
 
         console.log("login data",logindata)
-        console.log("register data",registerdata)
-   if (logindata.email=== registerdata.email && logindata.password === registerdata.password)
+       {/* console.log("register data",registerdata)*/}
+   {/*if (logindata.email=== registerdata.email && logindata.password === registerdata.password)
     navigate("/dashboard",{
       state:logindata
     })
@@ -25,7 +26,23 @@ function Login() {
          alert("invalid data");
     }
     
-    }
+    }*/}
+     try {
+            const response = await API.post("/api/users/login", logindata);
+
+            if (response.data.success === true) {
+                alert("Login successful");
+
+                navigate("/dashboard", {
+                    state: response.data.user
+                });
+            }
+        }
+        catch (error) {
+            console.log(error);
+            alert("Invalid email or password");
+        }
+    };
 
     return (
         <div className="min-h-screen flex justify-center items-center bg-gray">

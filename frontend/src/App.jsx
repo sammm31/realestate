@@ -5,7 +5,7 @@ import Login from './pages/login';
 
 import Register from './pages/register';
 import Dashboard from './pages/dashboard';
-import Manager from './pages/manager';
+
 
 import Home from './pages/user/home';
 import Profile from './pages/user/profile';
@@ -17,6 +17,11 @@ import ADashboard from './pages/agent/adashboard';
 import Property from './pages/agent/property';
 import LeadDetails from  './pages/agent/leaddetails';
 import Lead from './pages/agent/lead';
+import Reports from './pages/manager/reports';
+import MDashboard from './pages/manager/mdashboard';
+import Magents from './pages/manager/magents';
+import Manager from './pages/manager/managerlayout';
+import Leads from './pages/manager/leads';
 
 function App() {
     return (
@@ -39,6 +44,13 @@ function App() {
                  <Route path="lead" element={<Lead/>}/>
                  <Route path="leaddetails" element={<LeadDetails/>}/>
                  <Route path="property" element={<Property/>}/>
+                </Route>
+                <Route path ="/manager/managerlayout" element={<Manager/>}> 
+                   <Route path ="leads" element={<Leads/>}/>
+                   <Route path ="mdashboard" element={<MDashboard/>}/>
+                   <Route path ="leads" element={<Leads/>}/>
+                   <Route path ="magents" element={<Magents/>}/>
+                    <Route path ="reports" element={<Reports/>}/>
                 </Route>
             </Routes>
         </BrowserRouter>

@@ -1,4 +1,5 @@
 const User = require("../models/user")
+const  bcrypt =require("bcrypt");
 
 const registerUser = async(req, res) =>{
     try{
@@ -22,12 +23,14 @@ const registerUser = async(req, res) =>{
         }
 
 
+        const hashedpassword =await bcrypt.hash(password,10)
         const data = new User({
             name,
             email,
-            password,
+            password:hashedpassword,
             age
         })
+        
 
         await data.save()
         res.status(200).json({
@@ -37,6 +40,18 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
+        if(error.message ==="validationError"){
+        return res.status(400).json({
+            success:false,
+            message:error.message
+        })
+        }
+        if(error.code===11000){
+            return res.status(409).json({
+                success:false,
+                message:"email already exists"
+            })
+        }
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
