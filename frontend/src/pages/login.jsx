@@ -1,45 +1,34 @@
 
 import { useState } from "react";
-import { useNavigate,useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import API from "../components/api";
 
 function Login() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
     const navigate = useNavigate();
-   {/*} const location= useLocation();
-    const registerdata= location.state;*/}
+
+    const [logindata, setLogindata] = useState({
+        email: "",
+        password: ""
+    });
+
     const formsubmit = async (e) => {
         e.preventDefault();
-         const logindata = {
-            email: email,
-            password: password
-        };
 
-        console.log("login data",logindata)
-       {/* console.log("register data",registerdata)*/}
-   {/*if (logindata.email=== registerdata.email && logindata.password === registerdata.password)
-    navigate("/dashboard",{
-      state:logindata
-    })
-    else{
-         alert("invalid data");
-    }
-    
-    }*/}
-     try {
-            const response = await API.post("/api/users/login", logindata);
+        console.log("login data", logindata);
+
+        try {
+            const response = await API.post(
+                "/api/users/login",
+                logindata
+            );
 
             if (response.data.success === true) {
                 alert("Login successful");
-
-                navigate("/dashboard", {
-                    state: response.data.user
-                });
+                navigate("/dashboard");
             }
-        }
-        catch (error) {
-            console.log(error);
+
+        } catch (error) {
+            console.log(error.response?.data );
             alert("Invalid email or password");
         }
     };
@@ -65,8 +54,11 @@ function Login() {
                     id="Email"
                     required
                     placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    value={logindata.email}
+                    onChange={(e) => setLogindata({
+                        ...logindata,
+                        email: e.target.value
+                    })}
                     className="w-full p-3 border-2 border-black rounded-md"
                 />
 
@@ -75,8 +67,11 @@ function Login() {
                     id="password"
                     required
                     placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    value={logindata.password}
+                    onChange={(e) => setLogindata({
+                        ...logindata,
+                        password: e.target.value
+                    })}
                     className="w-full p-3 border-2 border-black rounded-md"
                 />
 
@@ -93,4 +88,3 @@ function Login() {
 }
 
 export default Login;
- 

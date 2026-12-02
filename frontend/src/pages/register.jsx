@@ -32,7 +32,7 @@ function Register() {
        }
 
        catch(error){
-        console.log(error.response?.data || error.message);
+        console.log(error.response?.data );
        }
 
     }
