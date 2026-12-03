@@ -6,6 +6,7 @@ dotenv.config()
 connectDB()
 
 const userRoutes = require("./routes/userRoutes")
+const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware");
 
 
 const app=express()
@@ -21,6 +22,7 @@ app.get("/api/get", (req,res)=>{
         meassage: "ok success"
     })
 })
+app.use(errorhandlingmiddleware);
 
 app.listen(5001,()=>{
     console.log("Server is running on port 5001")

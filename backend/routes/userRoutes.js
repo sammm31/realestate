@@ -1,13 +1,16 @@
 const express = require("express")
 const router = express.Router();
+const authmiddleware = require("../middleware/authmiddleware");
+const authorizedrole = require("../middleware/rolemiddleware");
 
-const {registerUser, loginUser} = require("../controller/usercontroller")
+
+const {registerUser, loginUser,getUsers} = require("../controller/usercontroller")
 
 router.post("/register",registerUser);
 router.post("/login",loginUser);
 router.get("/getUsers",
     authmiddleware,
-    authorizedrole("admin"),
+    authorizedrole("manager"),
     getUsers
 )
 

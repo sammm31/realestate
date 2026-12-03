@@ -30,13 +30,14 @@ const registerUser = async (req, res) => {
             name,
             email,
             password: hashedpassword,
-            age
+            age,
+            role:"user"
         });
 
         const data = await user.save();
 
         const tokenvar = jwt.sign(
-            { id: data._id, role: "user" },
+            { id: data._id, role: data.role },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES }
         );
@@ -54,15 +55,12 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        next(error)
     }
 };
 
 
-const loginUser = async (req, res) => {
+const loginUser = async (req, res,next) => {
     try {
         const { email, password } = req.body;
 
@@ -76,23 +74,21 @@ const loginUser = async (req, res) => {
         const user = await User.findOne({ email });
 
         if (!user) {
-            return res.status(404).json({
-                success: false,
-                message: "No user found"
-            });
-        }
+        const error = new Error("Invalid email or password");
+        error.statusCode = 401;
+        throw error;
+      }
 
         const ismatch = await bcrypt.compare(password, user.password);
 
         if (!ismatch) {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid password"
-            });
-        }
+        const error = new Error("Invalid email or password");
+        error.statusCode = 401;
+        throw error;
+}
 
         const tokenvar = jwt.sign(
-            { id: user._id, role: "user" },
+            { id: user._id, role: user.role },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES }
         );
@@ -110,16 +106,13 @@ const loginUser = async (req, res) => {
         });
 
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+       next(error)
     }
 };
 
 
 
-const getUsers = async (req, res) => {
+const getUsers = async (req, res,next) => {
     try {
         const users = await User.find().select("-password");
 
@@ -130,10 +123,8 @@ const getUsers = async (req, res) => {
         });
 
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        next(error)
+        
     }
 };
 
