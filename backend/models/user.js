@@ -16,6 +16,11 @@ const userSchema = new mongoose.Schema({
     age: {type :Number,
           required :true,
           min:18
+    },
+     role: {
+        type: String,
+        enum: ["manager", "user", "agent"],
+        default: "user"
     }
 })
 

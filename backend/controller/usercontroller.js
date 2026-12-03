@@ -1,6 +1,8 @@
 
 const User = require("../models/user");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+
 
 const registerUser = async (req, res) => {
     try {
@@ -9,36 +11,40 @@ const registerUser = async (req, res) => {
         if (!name || !email || !password || !age) {
             return res.status(400).json({
                 success: false,
-                message: "all fields are required"
+                message: "All fields are required"
             });
         }
 
         const existinguser = await User.findOne({ email });
 
-        console.log(existinguser);
-
         if (existinguser) {
-            return res.status(409).json({
+            return res.status(400).json({
                 success: false,
-                message: "user already exists",
-                data: email
+                message: "User already exists"
             });
         }
 
         const hashedpassword = await bcrypt.hash(password, 10);
 
-        const data = new User({
+        const user = new User({
             name,
             email,
             password: hashedpassword,
             age
         });
 
-        await data.save();
+        const data = await user.save();
 
-        res.status(200).json({
+        const tokenvar = jwt.sign(
+            { id: data._id, role: "user" },
+            process.env.JWT_SECRET,
+            { expiresIn: process.env.JWT_EXPIRES }
+        );
+
+        return res.status(201).json({
             success: true,
-            message: "Data stored successfully",
+            message: "User registered successfully",
+            token: tokenvar,
             data: {
                 id: data._id,
                 name: data.name,
@@ -48,23 +54,9 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        if (error.name === "ValidationError") {
-            return res.status(400).json({
-                success: false,
-                message: error.message
-            });
-        }
-
-        if (error.code === 11000) {
-            return res.status(409).json({
-                success: false,
-                message: "email already exists"
-            });
-        }
-
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
-            message: "Registration failed"
+            message: error.message
         });
     }
 };
@@ -74,37 +66,77 @@ const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
+        if (!email || !password) {
+            return res.status(400).json({
+                success: false,
+                message: "Email and password are required"
+            });
+        }
+
         const user = await User.findOne({ email });
 
         if (!user) {
-            return res.status(400).json({
+            return res.status(404).json({
                 success: false,
-                message: "no user id is found"
+                message: "No user found"
             });
         }
 
-        const isMatch = await bcrypt.compare(password, user.password);
+        const ismatch = await bcrypt.compare(password, user.password);
 
-        if (!isMatch) {
+        if (!ismatch) {
             return res.status(400).json({
                 success: false,
-                message: "password is wrong"
+                message: "Invalid password"
             });
         }
 
-        res.status(200).json({
+        const tokenvar = jwt.sign(
+            { id: user._id, role: "user" },
+            process.env.JWT_SECRET,
+            { expiresIn: process.env.JWT_EXPIRES }
+        );
+
+        return res.status(200).json({
             success: true,
-            message: "login success",
-           
+            message: "Login successful",
+            token: tokenvar,
+            data: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                age: user.age
+            }
         });
 
     } catch (error) {
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
-            message: "Login failed"
+            message: error.message
         });
     }
 };
 
 
-module.exports = { registerUser, loginUser };
+
+const getUsers = async (req, res) => {
+    try {
+        const users = await User.find().select("-password");
+
+        return res.status(200).json({
+            success: true,
+            message: "Data fetched successfully",
+            data: users
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+
+
+module.exports = {registerUser,loginUser,getUsers};
