@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../components/api";
+import { jwtDecode } from "jwt-decode";
 
 function Login() {
     const navigate = useNavigate();
@@ -24,7 +25,28 @@ function Login() {
 
             if (response.data.success === true) {
                 alert("Login successful");
-                navigate("/dashboard");
+                const token = response.data.token;
+
+localStorage.setItem("token", token);
+
+const decoded = jwtDecode(token);
+
+switch (decoded.role) {
+    case "manager":
+        navigate("/manager/managerlayout/mdashboard");
+        break;
+
+    case "agent":
+        navigate("/agent/agentlayout/adashboard");
+        break;
+
+    case "user":
+        navigate("/dashboard");
+        break;
+
+    default:
+        alert("Invalid user role");
+}
             }
 
         } catch (error) {
