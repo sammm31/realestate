@@ -4,7 +4,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 
-const registerUser = async (req, res) => {
+const registerUser = async (req, res ,next) => {
     try {
         const { name, email, password, age } = req.body;
 
@@ -127,7 +127,58 @@ const getUsers = async (req, res,next) => {
         
     }
 };
+const createAgent = async (req, res, next) => {
+    try {
+        const { name, email, password, age } = req.body;
+
+        
+        if (!name || !email || !password || !age) {
+            const error = new Error("All fields are required");
+            error.statusCode = 400;
+            throw error;
+        }
+
+        
+        const existinguser = await User.findOne({ email });
+
+        if (existinguser) {
+            const error = new Error("Agent already exists");
+            error.statusCode = 409;
+            throw error;
+        }
+
+       
+        const hashedpassword = await bcrypt.hash(password, 10);
+
+        
+        const agent = new User({
+            name,
+            email,
+            password: hashedpassword,
+            age,
+            role: "agent"
+        });
+
+        const data = await agent.save();
+
+       
+        return res.status(201).json({
+            success: true,
+            message: "Agent created successfully",
+            data: {
+                id: data._id,
+                name: data.name,
+                email: data.email,
+                age: data.age,
+                role: data.role
+            }
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
 
 
 
-module.exports = {registerUser,loginUser,getUsers};
+module.exports = {registerUser,loginUser,getUsers,createAgent};

@@ -47,12 +47,9 @@ const managerseed = async () => {
 
     } catch (error) {
         console.log("Manager seeding failed:", error.message);
-        process.exitCode = 1;
 
-    } finally {
-        
-        await mongoose.disconnect();
-    }
+
+    } 
 };
 
 managerseed();
