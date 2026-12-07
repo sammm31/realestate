@@ -4,10 +4,10 @@ const User = require("../models/user");
 const authmiddleware = async (req, res, next) => {
     try {
 
-        // Get authorization header
+        
         const authheader = req.headers.authorization;
 
-        // Check whether token exists
+        
         if (!authheader || !authheader.startsWith("Bearer ")) {
             return res.status(401).json({
                 success: false,
@@ -15,16 +15,16 @@ const authmiddleware = async (req, res, next) => {
             });
         }
 
-        // Extract token
+        
         const token = authheader.split(" ")[1];
 
-        // Verify token
+    
         const decoded = jwt.verify(
             token,
             process.env.JWT_SECRET
         );
 
-        // Find user in database
+    
         const user = await User.findById(decoded.id).select("_id role");
 
         if (!user) {
@@ -34,7 +34,7 @@ const authmiddleware = async (req, res, next) => {
             });
         }
 
-        // Store user details in request
+        
         req.user = {
             id: user._id,
             role: user.role

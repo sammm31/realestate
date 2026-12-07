@@ -10,7 +10,7 @@ function Agent() {
             </h1>
 
             <p className="text-slate-500 mb-12">
-                Welcome! Select an option to continue.
+                Welcome! Select an option to continue
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 w-full max-w-2xl">
