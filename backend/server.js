@@ -14,7 +14,8 @@ const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware");
 const app = express();
 
 const allowedorigins = [
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "https://realestate-ten-tawny.vercel.app/"
     
 ];
 
