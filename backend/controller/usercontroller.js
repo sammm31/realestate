@@ -283,7 +283,7 @@ const uploadProfilePhoto = async (req, res) => {
    next(error)
   }
 };
-const getProfilePhoto = async (req, res) => {
+const getProfilePhoto = async (req, res,next) => {
   try {
    
     const user = await User.findById(req.user.id);
