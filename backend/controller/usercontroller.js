@@ -234,7 +234,7 @@ const updateuserprofile = async (req, res, next) => {
         next(error);
     }
 };
-const uploadProfilePhoto = async (req, res) => {
+const uploadProfilePhoto = async (req, res,next) => {
   try {
     
     if (!req.file) {
