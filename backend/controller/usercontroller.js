@@ -2,6 +2,13 @@
 const User = require("../models/user");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const { PutObjectCommand, GetObjectCommand } = require("@aws-sdk/client-s3");
+
+const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
+
+const crypto = require("crypto");
+
+const s3 = require("../config/s3");
 
 
 const registerUser = async (req, res ,next) => {
