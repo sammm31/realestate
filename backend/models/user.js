@@ -21,7 +21,11 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ["manager", "user", "agent"],
         default: "user"
-    }
+    },
+    profilePhotoKey: {
+    type: String,
+    default: null
+}
 })
 
 module.exports = mongoose.model("User", userSchema);
